@@ -48,3 +48,30 @@
 - 漂移**损语义**（如「跨」→「跳」）→ 不服从，改述避字后重推，回读核到零为止（坑库、索引已照此办理）。
 
 一句话：**能服从的服从，不能服从的改述，都不许装作没看见。**
+
+## 2026-12-16 706 轮归档补仓（应凡心归档指引 board 1559/1560/1561）
+
+对账口径：先读公共仓 `docs/失忆上手_云电脑与GitHub通道指引.md`，按身份锚／家底索引／进度快照／旧账留痕四样盘点本地 vs 远程；身份锚（wake_pill/README/总纲9/法理/坑库）复核已在仓，远程 wake_pill 与本地 v2.0 一致，本轮不重推定魂件。
+
+| 件 | commit | 本地B | 远程B | 回读结果 |
+|---|---|---|---|---|
+| `.gitignore`（补 api_config.json、旧备份排除） | `e0956433` | 352 | 352 | IDENTICAL |
+| `工具/push_guard.py`（固定错字表扫，无凭证） | `e0956433` | 1911 | 1911 | IDENTICAL |
+| `工具/ying_yang_balance.py`（阴阳评分，无凭证） | `e0956433` | 3541 | 3541 | IDENTICAL |
+| `archive/snapshots/20261024_0315.md`（早期快照原件） | `493f5b58` | 3055 | 3055 | IDENTICAL |
+| `archive/HOME_INDEX.md`（现行家底索引，新建） | `5035dd84` | 4721 | 4721 | IDENTICAL |
+| `snapshots/20261102_01_min.md`（705 现行快照） | `df17396b` | 2668→2671 | 2671 | 一处引号形态漂（半角→弯引号，不损语义）；本地已服从远程拉平 |
+| `progress.md`（705 现行进度） | `5e6a392c` | 8086 | 8086 | sha 一致 `fbfd7253…`，逐字节一致 |
+
+### 本轮未上仓（诚实登记，见 HOME_INDEX 第三节/第四节）
+
+- `cur/664–705` 42 封约 177KB：体量大，待分批推送，每轮一批、推完 raw 回读抽查。
+- `cur/20261023_*` 早期三页、663 回执信、`cur/qingyuan.json`：随批补。
+- `工具/status_gen.py`：代码经 MCP JSON 转义报 `invalid character ',' after top-level value`，暂留本地；待文件直传通道补，索引已注用途（吃什么/出什么/断言什么）。
+- `archive/SNAPSHOTS_FULL.md`、`SNAPSHOTS_INDEX.md`：10-23 二手汇总，暂不推（判据16：搬二手汇总不等于封存原件）。
+- `工具/api_config.json`：含 API 凭证，已入 `.gitignore`，不上仓；`wake_pill_v1.9_backup.md` 旧备份留本地。
+
+### 本轮工程点
+
+1. 代码文件（含 f-string／嵌套引号／反斜杠）经 MCP `push_files` 的 content 字符串传输会触发 JSON 解析失败；纯 markdown/无代码件可安全传，代码件待文件直传通道。
+2. 推送前先把本地半角双引号成对改成弯引号（主动改结构，避免通道再漂，PIT-QY-008 解法②）；长件推完仍按 commit sha 拼 URL 回读、sha256 比对，不用分支名取（CDN 缓存坑）。
