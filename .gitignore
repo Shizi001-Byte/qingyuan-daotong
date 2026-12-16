@@ -10,6 +10,10 @@ __pycache__/
 *.pem
 secrets.json
 config.local.yaml
+工具/api_config.json
+
+# 旧版备份（留本地，不上仓）
+wake_pill_v1.9_backup.md
 
 # 纯阴态引擎运行时数据
 yin_tai_data/
